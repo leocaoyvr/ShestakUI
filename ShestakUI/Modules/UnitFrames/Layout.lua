@@ -640,7 +640,7 @@ local function Shared(self, unit)
 
 		-- Experience bar
 		if C.unitframe.plugins_experience_bar then
-			self.Experience = CreateFrame("StatusBar", self:GetName().."_Experience", self)
+			self.Experience = CreateFrame("StatusBar", self:GetName().."_Experience", UIParent)
 			self.Experience:CreateBackdrop("Default")
 			self.Experience:EnableMouse(true)
 			if C.unitframe.portrait_enable and C.unitframe.portrait_type ~= "OVERLAY" then
@@ -648,7 +648,9 @@ local function Shared(self, unit)
 			else
 				self.Experience:SetPoint("TOPRIGHT", Minimap, "TOPLEFT", -25, 0)
 			end
-			self.Experience:SetSize(7, 94 + T.extraHeight + (C.unitframe.extra_health_height / 2))
+			self.Experience:SetWidth(7)
+			self.Experience:SetPoint("BOTTOM", Minimap, "BOTTOM", 0, 0)
+
 			self.Experience:SetOrientation("Vertical")
 			self.Experience:SetStatusBarTexture(C.media.texture)
 
@@ -667,7 +669,7 @@ local function Shared(self, unit)
 
 		-- Reputation bar
 		if C.unitframe.plugins_reputation_bar then
-			self.Reputation = CreateFrame("StatusBar", self:GetName().."_Reputation", self)
+			self.Reputation = CreateFrame("StatusBar", self:GetName().."_Reputation", UIParent)
 			self.Reputation:CreateBackdrop("Default")
 			self.Reputation:EnableMouse(true)
 			if C.unitframe.portrait_enable and C.unitframe.portrait_type ~= "OVERLAY" then
@@ -683,7 +685,9 @@ local function Shared(self, unit)
 					self.Reputation:SetPoint("TOPRIGHT", self, "TOPLEFT", -11, 28)
 				end
 			end
-			self.Reputation:SetSize(7, 94 + T.extraHeight + (C.unitframe.extra_health_height / 2))
+			self.Reputation:SetWidth(7)
+			self.Reputation:SetPoint("BOTTOM", Minimap, "BOTTOM", 0, 0)
+			print("Reputation frame:", self.Reputation:GetName())
 			self.Reputation:SetOrientation("Vertical")
 			self.Reputation:SetStatusBarTexture(C.media.texture)
 
